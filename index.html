@@ -2892,6 +2892,8 @@
                 role: '主策划', description: '玩家扮演一个封闭内心的孩子，跟随童年涂鸦探索灰白的房间，通过还原记忆与轻解谜，让蓝色的天空、绿色的植物和红色的家庭记忆重新进入他的世界。项目以三种颜色串联关卡，让场景变化呼应主角的情绪变化。',
                 tools: ['Unreal Engine'], duration: '2026.10.01 - 2026.10.21', teamSize: '团队',
                 mediaAspect: '8 / 5',
+                videoUrl2: 'https://player.bilibili.com/player.html?bvid=BV1Uq13z1E1h&autoplay=0',
+                videoWatchUrl: 'https://www.bilibili.com/video/BV1Uq13z1E1h/',
                 screenshots: ['images/蜡忆余彩/web/gameplay.webp', ...Array.from({ length: 9 }, (_, i) => `images/蜡忆余彩/web/screen-${i + 1}.webp`)],
                 playUrl: 'https://www.taptap.cn/app/985331?os=pc', playLabel: '前往 TapTap',
                 localGameUrl: 'game/蜡忆余彩.zip', relatedDoc: 'crayon-design-doc'
@@ -3441,6 +3443,7 @@
                 if (project.type === 'demo') {
                     const gameUrl = project.gameUrl || (location.protocol === 'file:' ? project.localGameUrl : '');
                     if (project.playUrl) html += `<a href="${project.playUrl}" target="_blank" rel="noopener" class="modal-btn modal-btn-primary">${project.playLabel || '试玩链接'}</a>`;
+                    if (project.videoWatchUrl) html += `<a href="${project.videoWatchUrl}" target="_blank" rel="noopener" class="modal-btn modal-btn-outline">在 B 站观看</a>`;
                     if (gameUrl) html += `<a href="${gameUrl}" download class="modal-btn ${project.playUrl ? 'modal-btn-outline' : 'modal-btn-primary'}">${project.localGameUrl ? '下载本地 Windows 版' : '下载游戏'}</a>`;
                     const relatedDoc = projectsData[project.relatedDoc];
                     if (relatedDoc) {
