@@ -587,11 +587,32 @@
         .featured-content { padding: 2rem; }
 
         .featured-tag {
-            font-size: 0.65rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+            color: #b4d8ef;
+        }
+
+        .featured-tag--award { color: #f3cf88; }
+        .featured-tag > i { flex: none; font-size: 1.25rem; }
+
+        .featured-tag span,
+        .featured-tag strong {
+            display: block;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .featured-tag span {
+            margin-bottom: 0.15rem;
+            font-size: 0.8125rem;
+            color: #c0c0c8;
+        }
+
+        .featured-tag strong {
+            font-size: 1rem;
+            font-weight: 650;
         }
 
         .featured-content h3 {
@@ -645,6 +666,11 @@
             margin-bottom: 1.5rem;
             line-height: 1.9;
             font-size: 1rem;
+        }
+
+        .about-content .about-intro {
+            color: var(--text-primary);
+            font-weight: 400;
         }
 
         .about-tags {
@@ -2250,14 +2276,14 @@
                     </div>
                     <div class="about-content">
                         <h2 data-zh="关于我" data-en="About Me">关于我</h2>
-                        <p data-zh="我是一名成都东软学院数字媒体技术专业的大三学生，热衷于游戏设计，对游戏机制、关卡设计和叙事体验有着浓厚的兴趣。" data-en="I am a junior majoring in Digital Media Technology at Chengdu Neusoft University, passionate about game design.">我是一名成都东软学院数字媒体技术专业的大三学生，热衷于游戏设计，对游戏机制、关卡设计和叙事体验有着浓厚的兴趣。</p>
-                        <p data-zh="我相信优秀的游戏设计源于对玩家心理的深刻理解与对细节的极致追求。" data-en="I believe excellent game design stems from deep understanding of player psychology and pursuit of detail.">我相信优秀的游戏设计源于对玩家心理的深刻理解与对细节的极致追求。</p>
+                        <p class="about-intro" data-zh="我是逸轩，成都东软学院数字媒体技术专业大三学生，主要做游戏策划。做设计时，我先想清楚玩家此刻要做什么、会得到什么反馈，再把想法拆成可以在原型里验证的规则和关卡。" data-en="I’m Yixuan, a third-year Digital Media Technology student at Chengdu Neusoft University focused on game design. I start with what players do and the feedback they get, then turn those ideas into rules and levels I can test in a prototype.">我是逸轩，成都东软学院数字媒体技术专业大三学生，主要做游戏策划。做设计时，我先想清楚玩家此刻要做什么、会得到什么反馈，再把想法拆成可以在原型里验证的规则和关卡。</p>
+                        <p data-zh="我用 Unity 独立开发了 2D 横版动作游戏《余烬》，从战斗循环做到可玩的关卡，作品获数媒竞赛国赛一等奖。在《蜡忆余彩》中，我担任主策划，用色彩和涂鸦串起叙事与解谜；在星合互娱「星芽计划」中，我担任队长和主策划，负责游戏策划与团队协作。" data-en="I developed Embers, a 2D action platformer, solo in Unity, taking it from a combat loop to playable levels. It won first prize at the national finals of the Digital Media Competition. As lead designer on What the Crayon Remembers, I used color and childhood doodles to tie puzzles to the story. At Xinghe Interactive’s Xingya Program, I led both game design and team coordination.">我用 Unity 独立开发了 2D 横版动作游戏《余烬》，从战斗循环做到可玩的关卡，作品获数媒竞赛国赛一等奖。在《蜡忆余彩》中，我担任主策划，用色彩和涂鸦串起叙事与解谜；在星合互娱「星芽计划」中，我担任队长和主策划，负责游戏策划与团队协作。</p>
                         <div class="about-tags">
-                            <span class="about-tag" data-zh="游戏机制设计" data-en="Game Mechanics">游戏机制设计</span>
-                            <span class="about-tag" data-zh="关卡规划" data-en="Level Planning">关卡规划</span>
+                            <span class="about-tag" data-zh="核心玩法" data-en="Core Gameplay">核心玩法</span>
+                            <span class="about-tag" data-zh="关卡设计" data-en="Level Design">关卡设计</span>
                             <span class="about-tag" data-zh="系统策划" data-en="System Design">系统策划</span>
-                            <span class="about-tag" data-zh="叙事设计" data-en="Narrative Design">叙事设计</span>
-                            <span class="about-tag" data-zh="玩家研究" data-en="Player Research">玩家研究</span>
+                            <span class="about-tag" data-zh="叙事解谜" data-en="Narrative Puzzles">叙事解谜</span>
+                            <span class="about-tag" data-zh="Unity 原型" data-en="Unity Prototyping">Unity 原型</span>
                         </div>
                         <div class="about-actions">
                             <button class="certificate-trigger-btn" id="certificateTrigger" type="button" aria-controls="certificateOverlay" aria-expanded="false">
@@ -2314,7 +2340,13 @@
                     <div class="featured-item">
                         <div class="featured-image" style="background-image: url('images/游戏图标/余烬.png');"></div>
                         <div class="featured-content">
-                            <div class="featured-tag" data-zh="数媒竞赛 · 国赛一等奖" data-en="Digital Media Competition · National First Prize">数媒竞赛 · 国赛一等奖</div>
+                            <div class="featured-tag featured-tag--award">
+                                <i class="ph ph-trophy" aria-hidden="true"></i>
+                                <div>
+                                    <span data-zh="数媒竞赛" data-en="Digital Media Competition">数媒竞赛</span>
+                                    <strong data-zh="国赛一等奖" data-en="National First Prize">国赛一等奖</strong>
+                                </div>
+                            </div>
                             <h3 data-zh="余烬" data-en="Embers">余烬</h3>
                             <p data-zh="独立开发的暗黑幻想 2D 横版动作游戏，围绕战斗机制与关卡节奏构建核心体验。" data-en="A solo-developed dark fantasy 2D action platformer built around combat mechanics and level pacing.">独立开发的暗黑幻想 2D 横版动作游戏，围绕战斗机制与关卡节奏构建核心体验。</p>
                             <div class="featured-role" data-zh="独立开发" data-en="Solo Developer">独立开发</div>
@@ -2323,7 +2355,13 @@
                     <div class="featured-item">
                         <div class="featured-image" style="background-image: url('images/游戏图标/勇者扑街兵工厂.png');"></div>
                         <div class="featured-content">
-                            <div class="featured-tag" data-zh="腾讯极限开发大赛 · 优胜奖" data-en="Tencent Extreme Dev · Award">腾讯极限开发大赛 · 优胜奖</div>
+                            <div class="featured-tag featured-tag--award">
+                                <i class="ph ph-trophy" aria-hidden="true"></i>
+                                <div>
+                                    <span data-zh="腾讯极限开发大赛" data-en="Tencent Extreme Dev">腾讯极限开发大赛</span>
+                                    <strong data-zh="优胜奖" data-en="Excellence Award">优胜奖</strong>
+                                </div>
+                            </div>
                             <h3 data-zh="勇者扑街兵工厂" data-en="Hero's Arsenal">勇者扑街兵工厂</h3>
                             <p data-zh="72小时极限开发作品，负责核心玩法设计与系统规划。" data-en="72-hour extreme development project, responsible for core gameplay design.">72小时极限开发作品，负责核心玩法设计与系统规划。</p>
                             <div class="featured-role" data-zh="主策划" data-en="Lead Designer">主策划</div>
@@ -2332,7 +2370,13 @@
                     <div class="featured-item">
                         <div class="featured-image" style="background-image: url('images/蜡忆余彩/web/cover.webp');"></div>
                         <div class="featured-content">
-                            <div class="featured-tag" data-zh="TapTap 聚光灯 GameJam" data-en="TapTap Spotlight GameJam">TapTap 聚光灯 GameJam</div>
+                            <div class="featured-tag">
+                                <i class="ph ph-game-controller" aria-hidden="true"></i>
+                                <div>
+                                    <span>TapTap</span>
+                                    <strong data-zh="聚光灯 GameJam" data-en="Spotlight GameJam">聚光灯 GameJam</strong>
+                                </div>
+                            </div>
                             <h3 data-zh="蜡忆余彩" data-en="What the Crayon Remembers">蜡忆余彩</h3>
                             <p data-zh="以童年涂鸦为线索，在灰白的世界里解谜，找回蓝、绿、红三种颜色。" data-en="Follow childhood doodles and solve puzzles to bring blue, green, and red back to a world drained of color.">以童年涂鸦为线索，在灰白的世界里解谜，找回蓝、绿、红三种颜色。</p>
                             <div class="featured-role" data-zh="主策划" data-en="Lead Designer">主策划</div>
